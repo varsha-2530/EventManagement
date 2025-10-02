@@ -11,7 +11,7 @@ export const createCategory = async (req, res) => {
     if (existing) {
       return res.status(400).json({ error: "Category already exists" });
     }
-
+    
     const category = new CategoryModel({ name, description });
     await category.save();
 
@@ -20,7 +20,6 @@ export const createCategory = async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 };
-
 
 
 export const getAllCategories = async (req, res) => {
